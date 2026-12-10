@@ -10,4 +10,5 @@ export function run(cmd: string, args: string[], opts: { allowFail?: boolean; cw
   return res;
 }
 
-export const python = () => process.env.MEDCLIP_PYTHON || 'python3';
+// On Windows `python3` is usually the Microsoft Store stub, so use `python` there.
+export const python = () => process.env.MEDCLIP_PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
