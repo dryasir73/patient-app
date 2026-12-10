@@ -1,0 +1,35 @@
+{
+  "colors": {
+    "night": "#070C22",
+    "navy": "#0E1A3F",
+    "royal": "#1F3FA8",
+    "electric": "#4D8DFF",
+    "violet": "#7C5CFF",
+    "deepViolet": "#3B1F7A",
+    "ember": "#FF8A2B",
+    "emberCore": "#FFD58A",
+    "ivory": "#EADFC8",
+    "signalRed": "#FF4A4A",
+    "signalAmber": "#FFB020",
+    "signalGreen": "#5BE08A"
+  },
+  "gradients": {
+    "background": ["night", "royal", "deepViolet"],
+    "line": ["electric", "violet"]
+  },
+  "fonts": {
+    "headline": { "family": "Anton", "file": "Anton-Regular.ttf", "weight": 400, "style": "normal" },
+    "uiMedium": { "family": "Poppins", "file": "Poppins-Medium.ttf", "weight": 500, "style": "normal" },
+    "uiBold": { "family": "Poppins", "file": "Poppins-Bold.ttf", "weight": 700, "style": "normal" },
+    "subtitle": { "family": "Lora", "file": "Lora-Italic.ttf", "weight": 400, "style": "italic" },
+    "arabic": { "family": "Tajawal", "file": "Tajawal-ExtraBold.ttf", "weight": 800, "style": "normal" }
+  },
+  "bannedHues": [
+    { "name": "turquoise/teal", "hueMin": 160, "hueMax": 195, "minSaturation": 0.35, "minValue": 0.25 }
+  ],
+  "motion": {
+    "transitionFlashFrames": 4,
+    "grainOpacity": 0.06,
+    "vignetteOpacity": 0.55
+  }
+}

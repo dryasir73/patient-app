@@ -1,0 +1,5 @@
+{
+  "_note": "Conservative union of TikTok, Instagram Reels, YouTube Shorts and Facebook Reels UI overlays (2025-2026 layouts). Values are px margins on the given canvas. Re-check when platforms change their UI.",
+  "vertical": { "width": 1080, "height": 1920, "top": 160, "bottom": 480, "left": 60, "right": 150 },
+  "horizontal": { "width": 1920, "height": 1080, "top": 60, "bottom": 120, "left": 80, "right": 80 }
+}

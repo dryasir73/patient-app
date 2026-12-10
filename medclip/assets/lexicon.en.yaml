@@ -1,0 +1,18 @@
+# Pronunciation lexicon applied to the voice text before TTS (case-sensitive, whole words).
+# Written form -> spoken form.
+"alpha-2-delta-1": "alpha two delta one"
+"alpha-2-delta": "alpha two delta"
+"α2δ-1": "alpha two delta one"
+"α2δ": "alpha two delta"
+"NeuPSIG": "new-p-sig"
+"SNRIs": "S N R eyes"
+"SNRI": "S N R I"
+"NNT": "N N T"
+"TCAs": "T C A's"
+"gabapentin": "gabba-pen-tin"
+"Gabapentin": "Gabba-pen-tin"
+"pregabalin": "pre-gabba-lin"
+"gabapentinoids": "gabba-pen-tin-oids"
+"8.9": "eight point nine"
+"2025": "twenty twenty-five"
+"60": "sixty"

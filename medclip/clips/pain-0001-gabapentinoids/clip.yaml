@@ -1,0 +1,169 @@
+# Clip spec: script + claim ledger + evidence snapshot.
+# Every number and recommendation in `beats` must trace to a claim, every claim to an
+# exact quote, and every quote must exist verbatim in the stored source excerpt.
+id: pain-0001-gabapentinoids
+channel: pain
+method: cinematic-atlas
+status: draft            # draft -> fact-checked -> approved
+topic:
+  id: pain-pharm-gabapentinoids-mechanism
+  title: "Gabapentinoids: how they really work"
+  learning_objective: >-
+    Explain the α2δ-1 mechanism of gabapentinoids and their place as first-line
+    treatment for neuropathic pain, including the size of their effect.
+  syllabus_refs: [IASP-Curriculum:Pharmacology, FPM-ANZCA:Pharmacology, EDPM:Neuropathic-pain]
+  series: Pain Pharmacology in 60 s
+  level: core
+title: "Gabapentin & pregabalin: not just calcium channel blockers"
+end_card_refs: "NeuPSIG · Lancet Neurol 2025 · BJA 2018"
+evidence_snapshot_date: "2026-12-10"
+
+sources:
+  - id: S1
+    kind: systematic-review-guideline
+    pmid: "40252663"
+    doi: 10.1016/S1474-4422(25)00068-7
+    authors: "Soliman N, Moisset X, Ferraro MC, et al.; NeuPSIG Review Update Study Group"
+    title: "Pharmacotherapy and non-invasive neuromodulation for neuropathic pain: a systematic review and meta-analysis"
+    journal: Lancet Neurol
+    year: 2025
+    citation: "2025;24(5):413-428"
+    access: abstract   # full text not read; claims rely on the abstract only
+    excerpt: >-
+      Estimates for the primary efficacy and safety outcomes were tricyclic antidepressants (TCAs)
+      NNT=4·6 (95% CI 3·2-7·7), NNH=17·1 (11·4-33·6; moderate certainty of evidence), α2δ-ligands
+      NNT=8·9 (7·4-11·10), NNH=26·2 (20·4-36·5; moderate certainty of evidence), serotonin and
+      norepinephrine reuptake inhibitors (SNRIs) NNT=7·4 (5·6-10·9), NNH=13·9 (10·9-19·0; moderate
+      certainty of evidence). The findings provided the basis for a strong recommendation for use of
+      TCAs, α2δ-ligands, and SNRIs as first-line treatments; a weak recommendation for capsaicin 8%
+      patches, capsaicin cream, and lidocaine 5% plasters as second-line recommendation; and a weak
+      recommendation for BTX-A, rTMS, and opioids as third-line treatments for neuropathic pain.
+      Treatment outcomes are modest and for some treatments uncertainty remains.
+  - id: S2
+    kind: narrative-review
+    pmid: "40191897"
+    doi: 10.1111/jnc.70064
+    authors: "Huang Y, Chen SR, Pan HL"
+    title: "α2δ-1-Linked NMDA and AMPA Receptors in Neuropathic Pain and Gabapentinoid Action"
+    journal: J Neurochem
+    year: 2025
+    citation: "2025;169(4):e70064"
+    access: abstract
+    excerpt: >-
+      The α2δ-1 protein, encoded by Cacna2d1 and historically recognized as a subunit of
+      voltage-activated Ca2+ channels, is the primary target of gabapentinoids, such as gabapentin
+      and pregabalin, which are widely prescribed for neuropathic pain and epilepsy.
+  - id: S3
+    kind: narrative-review
+    pmid: "29793598"
+    doi: 10.1016/j.bja.2018.02.066
+    authors: "Chincholkar M"
+    title: "Analgesic mechanisms of gabapentinoids and effects in experimental pain models: a narrative review"
+    journal: Br J Anaesth
+    year: 2018
+    citation: "2018;120(6):1315-1334"
+    access: abstract
+    excerpt: >-
+      Although gabapentinoids are classed as calcium channel blockers, their mechanisms of action are
+      poorly understood. The effects of gabapentinoids may be attributed to depression of dorsal horn
+      sensitivity through a multitude of mechanisms. They inhibit calcium mediated neurotransmitter
+      release through effects on α2δ-1 subunits. They inhibit forward trafficking of α2δ-1 from the
+      dorsal root ganglion, their recycling from endosomal compartments, thrombospondin mediated
+      processes and stimulate glutamate uptake by excitatory amino acid transporters.
+
+claims:
+  - id: C1
+    kind: mechanism
+    text: Gabapentinoids are classed as calcium channel blockers, but their mechanisms of action are poorly understood.
+    source: S3
+    quote: "Although gabapentinoids are classed as calcium channel blockers, their mechanisms of action are poorly understood."
+  - id: C2
+    kind: mechanism
+    text: The primary target of gabapentin and pregabalin is the α2δ-1 protein, historically recognised as a subunit of voltage-activated calcium channels.
+    source: S2
+    quote: "The α2δ-1 protein, encoded by Cacna2d1 and historically recognized as a subunit of voltage-activated Ca2+ channels, is the primary target of gabapentinoids, such as gabapentin and pregabalin"
+  - id: C3
+    kind: mechanism
+    text: Gabapentinoids inhibit calcium-mediated neurotransmitter release through effects on α2δ-1 subunits.
+    source: S3
+    quote: "They inhibit calcium mediated neurotransmitter release through effects on α2δ-1 subunits."
+  - id: C4
+    kind: mechanism
+    text: Gabapentinoids inhibit forward trafficking of α2δ-1 from the dorsal root ganglion.
+    source: S3
+    quote: "They inhibit forward trafficking of α2δ-1 from the dorsal root ganglion"
+  - id: C5
+    kind: mechanism
+    text: Their effects may be attributed to depression of dorsal horn sensitivity through multiple mechanisms.
+    source: S3
+    quote: "The effects of gabapentinoids may be attributed to depression of dorsal horn sensitivity through a multitude of mechanisms."
+  - id: C6
+    kind: recommendation
+    text: The 2025 NeuPSIG review gives a strong recommendation for TCAs, α2δ-ligands and SNRIs as first-line treatments for neuropathic pain.
+    source: S1
+    quote: "The findings provided the basis for a strong recommendation for use of TCAs, α2δ-ligands, and SNRIs as first-line treatments"
+  - id: C7
+    kind: number
+    text: For α2δ-ligands, the number needed to treat (NNT) was 8.9 (95% CI 7.4-11.1), moderate certainty of evidence.
+    source: S1
+    quote: "α2δ-ligands NNT=8·9 (7·4-11·10), NNH=26·2 (20·4-36·5; moderate certainty of evidence)"
+  - id: C8
+    kind: recommendation
+    text: Treatment outcomes for neuropathic pain are modest.
+    source: S1
+    quote: "Treatment outcomes are modest and for some treatments uncertainty remains."
+
+beats:
+  - id: hook
+    role: hook
+    voice: "Gabapentin and pregabalin are classed as calcium channel blockers. But that label tells only part of the story."
+    claims: [C1]
+    shot: { type: title-card, title: "CALCIUM CHANNEL BLOCKERS?", subtitle: "Gabapentinoids, re-examined" }
+    keywords: [gabapentin, pregabalin, label]
+  - id: target
+    role: core
+    voice: "Their primary target is alpha-2-delta-1, a protein long known as a subunit of voltage-gated calcium channels."
+    claims: [C2]
+    shot: { type: draw, drawing: synapse, heading: "PRIMARY TARGET", ember: { anchor: alpha2delta, label: "α2δ-1" } }
+    keywords: [alpha-2-delta-1, primary, target]
+  - id: action
+    role: core
+    voice: "Through it, they reduce calcium-mediated transmitter release, and slow the trafficking of alpha-2-delta-1 from the dorsal root ganglion."
+    claims: [C3, C4]
+    shot: { type: draw, drawing: dorsal-horn, heading: "LESS RELEASE · LESS TRAFFIC", ember: { anchor: drg, label: "DRG" }, dampen: true }
+    keywords: [release, trafficking, ganglion]
+  - id: metaphor
+    role: core
+    voice: "The likely net effect: a quieter, less sensitive dorsal horn."
+    claims: [C5]
+    shot: { type: metaphor, kind: dial, label: "DORSAL HORN SENSITIVITY", from: 0.9, to: 0.35 }
+    keywords: [quieter, sensitive]
+  - id: guideline
+    role: core
+    voice: "In the 2025 review by the Neuropathic Pain Special Interest Group, NeuPSIG, they earned a strong first-line recommendation for neuropathic pain, alongside tricyclic antidepressants and SNRIs."
+    claims: [C6]
+    shot:
+      type: stat
+      value: "1ST LINE"
+      label: "Neuropathic pain · NeuPSIG 2025"
+      list: ["Tricyclic antidepressants (TCAs)", "SNRIs (serotonin–noradrenaline reuptake inhibitors)", "α2δ-ligands: gabapentin, pregabalin"]
+      highlight: 2
+    keywords: [strong, first-line]
+  - id: effect
+    role: core
+    voice: "But the benefit is modest. The number needed to treat, or NNT, was 8.9."
+    claims: [C7, C8]
+    shot: { type: stat, value: "NNT 8.9", label: "α2δ-ligands · 95% CI 7.4–11.1", sublabel: "Moderate certainty of evidence" }
+    keywords: [modest, "8.9"]
+  - id: rule
+    role: takehome
+    voice: "Golden rule: gabapentinoids calm a sensitised dorsal horn. First line, but expect modest gains."
+    claims: [C5, C6, C8]
+    shot: { type: golden-rule, lines: ["Calm the sensitised dorsal horn", "First line — modest gains"] }
+    keywords: [golden, rule, modest]
+  - id: cta
+    role: cta
+    voice: "Follow for pain medicine in 60 seconds."
+    claims: []
+    shot: { type: end-card }
+    keywords: [follow]

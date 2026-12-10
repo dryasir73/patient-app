@@ -1,0 +1,23 @@
+# Topic bank seed (M1). The full syllabus-mapped bank (>=150 per channel) is Milestone 3.
+- id: pain-pharm-gabapentinoids-mechanism
+  channel: pain
+  domain: Pharmacology
+  subtopic: Anticonvulsants / α2δ ligands
+  syllabus_refs: [IASP-Curriculum:Pharmacology, FPM-ANZCA:Pharmacology, EDPM:Neuropathic-pain]
+  level: core
+  learning_objective: Explain the α2δ-1 mechanism of gabapentinoids and their first-line place in neuropathic pain.
+  prerequisites: [pain-phys-dorsal-horn-sensitisation]
+  suggested_methods: [cinematic-atlas, neon-framework]
+  last_published: null
+  performance: null
+- id: pain-phys-dorsal-horn-sensitisation
+  channel: pain
+  domain: Physiology
+  subtopic: Central sensitisation
+  syllabus_refs: [IASP-Curriculum:Mechanisms, FFPMRCA:Basic-sciences]
+  level: core
+  learning_objective: Describe how dorsal horn sensitisation amplifies nociceptive input.
+  prerequisites: []
+  suggested_methods: [cinematic-atlas, living-anatomy]
+  last_published: null
+  performance: null

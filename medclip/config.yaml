@@ -1,0 +1,34 @@
+# MedClip Studio - global configuration
+timezone: Asia/Baghdad
+output_dir: out
+channels:
+  pain:        { enabled: true, profile: profiles/pain.yaml,        clips_per_day: 2 }
+  anaesthesia: { enabled: true, profile: profiles/anaesthesia.yaml, clips_per_day: 2 }
+voice:
+  mode: ai_male            # own | cloned | ai_male | ai_female
+  engine: auto             # auto | kokoro | espeak  (auto = kokoro if installed, else espeak preview)
+  kokoro_voices: { ai_male: am_michael, ai_female: af_heart }
+  loudness_lufs: -14
+  true_peak_db: -1.5
+  gap_between_beats_s: 0.25
+captions:
+  default_language: en     # none | en | ar
+  burn_in: true
+  sidecar: [srt, vtt]
+  max_words_per_line: 5
+methods_enabled: [cinematic-atlas]
+clip:
+  max_seconds: 75
+  min_seconds: 30
+formats: [vertical]        # M1: vertical only. M2 adds horizontal re-layout.
+render:
+  fps: 30
+  codec: h264
+  crf: 18
+  # Optional: path to a Chrome/Chromium headless shell. Empty = Remotion default download.
+  browser_executable: ""
+review:
+  require_approval: true   # nothing is published without approval
+costs:
+  allow_paid_apis: false
+  daily_budget_usd: 0

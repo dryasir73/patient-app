@@ -1,0 +1,5 @@
+# Production voice + caption timing (run on the GPU computer). All free and local.
+kokoro>=0.9        # Kokoro-82M TTS (Apache-2.0). Downloads weights from Hugging Face on first run.
+soundfile
+faster-whisper>=1.0  # word timestamps (MIT). Downloads the model on first run.
+# Optional, for GPU: install torch with CUDA from pytorch.org
