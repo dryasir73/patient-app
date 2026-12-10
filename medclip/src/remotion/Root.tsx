@@ -11,7 +11,7 @@ const methods: MethodModule[] = ctx.keys().map((k) => (ctx<{ default: MethodModu
 
 const sample: ClipRenderProps = {
   format: 'vertical', fps: 30, durationInFrames: 150, audio: null, channel: 'pain',
-  signature: { name: 'Dr Yasir Alkhazraji', subline: 'Pain Clinic – Iraq / Baghdad', logo: null },
+  signature: { name: 'Dr Yasir Alkhazraji', subline: 'Pain Clinic – Iraq / Baghdad', logo: null, mark: null },
   title: 'Sample',
   beats: [{ id: 'hook', role: 'hook', from: 0, to: 150, shot: { type: 'title-card', title: 'MEDCLIP STUDIO', subtitle: 'Preview' }, keywords: [] }],
   captions: { enabled: true, rtl: false, cues: [{ from: 10, to: 140, words: [{ text: 'Studio', from: 10, to: 60, keyword: true }, { text: 'preview', from: 60, to: 140, keyword: false }] }] },

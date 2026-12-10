@@ -1,0 +1,210 @@
+# Test clip for the Needle Navigator method (US-guided PENG block).
+# Evidence = PubMed abstracts only (access: abstract). The sono-anatomy drawing is a simplified schematic
+# and must be reviewed by Dr Yasir before publication. Same rules as every clip: each quote is verbatim from
+# its stored excerpt, each number shown/spoken is in a linked claim, each hook/core/take-home beat cites a claim.
+id: ra-0001-peng-block
+channel: anaesthesia
+method: needle-navigator
+status: draft            # draft -> fact-checked -> approved
+topic:
+  id: ra-peng-us-needle-path
+  title: "PENG block: where the needle goes"
+  learning_objective: >-
+    Describe the ultrasound-guided PENG block needle path: probe placement, landmarks, in-plane
+    approach to the iliac bone, the plane of injection, and what the evidence does and does not show.
+  syllabus_refs: [EDRA:Hip-blocks, ESRA-ASRA:Fascial-plane-nomenclature]
+  series: Regional Anaesthesia in 60 s
+  level: core
+  guidance: [ultrasound]
+title: "PENG block: where does the needle go?"
+end_card_refs: "RAPM 2018 · RAPM 2023 · Cureus 2025 · Anaesthesia 2025"
+evidence_snapshot_date: "2026-12-10"
+
+sources:
+  - id: S1
+    kind: technique-report
+    pmid: "30063657"
+    doi: 10.1097/AAP.0000000000000847
+    authors: "Girón-Arango L, Peng PWH, Chin KJ, Brull R, Perlas A"
+    title: "Pericapsular Nerve Group (PENG) Block for Hip Fracture"
+    journal: Reg Anesth Pain Med
+    year: 2018
+    citation: "2018;43(8):859-863"
+    access: abstract
+    excerpt: >-
+      A recent anatomical study on hip innervation led to the identification of relevant landmarks to
+      target the hip articular branches of femoral nerve and accessory obturator nerve. Using this
+      information, we developed a novel ultrasound-guided approach for blockade of these articular
+      branches to the hip, the PENG (PEricapsular Nerve Group) block.
+  - id: S2
+    kind: cadaveric-study
+    pmid: "37028817"
+    doi: 10.1136/rapm-2023-104419
+    authors: "Leurcharusmee P, Kantakam P, Intasuwan P, et al."
+    title: "Cadaveric study investigating the femoral nerve-sparing volume for pericapsular nerve group (PENG) block"
+    journal: Reg Anesth Pain Med
+    year: 2023
+    citation: "2023;48(11):549-552"
+    access: abstract
+    excerpt: >-
+      This cadaveric study investigated the maximum effective volume of dye in 90% of cases (MEV90)
+      required to stain the iliac bone between the anterior inferior iliac spine (AIIS) and the
+      iliopubic eminence (IPE) while sparing the femoral nerve during the performance of pericapsular
+      nerve group (PENG) block. In cadaveric hemipelvis specimens, the ultrasound transducer was placed
+      in a transverse orientation, medial and caudal to the anterior superior iliac spine in order to
+      identify the AIIS, the IPE and the psoas tendon. Using an in-plane technique and a
+      lateral-to-medial direction, the block needle was advanced until its tip contacted the iliac bone.
+      The dye (0.1% methylene blue) was injected between the periosteum and psoas tendon. For PENG block,
+      the MEV90 of methylene blue required to spare the femoral nerve in a cadaveric model is 13.2 mL.
+      Further studies are required to correlate this finding with the MEV90 of local anesthetic in live
+      subjects.
+  - id: S3
+    kind: systematic-review-meta-analysis
+    pmid: "41362387"
+    doi: 10.7759/cureus.98632
+    authors: "Fernandes A, MacAulay C, Chamberlain N, et al."
+    title: "Pericapsular Nerve Group (PENG) Block Versus Suprainguinal Fascia Iliaca Block (SI-FICB) for Perioperative Analgesia in Hip Fracture Surgery: A Systematic Review and Meta-Analysis"
+    journal: Cureus
+    year: 2025
+    citation: "2025;17(12):e98632"
+    access: abstract
+    excerpt: >-
+      The suprainguinal fascia iliaca block (SI-FICB) aims to enhance cranial spread within the fascia
+      iliaca plane, whereas the pericapsular nerve group (PENG) block selectively targets articular
+      branches to the anterior hip capsule with a motor-sparing intent. PENG provides superior immediate
+      analgesia for spinal positioning and early perioperative pain control compared with SI-FICB, though
+      heterogeneity in secondary outcomes highlights the need for further standardized RCTs to clarify
+      optimal dosing, timing, and functional endpoints.
+  - id: S4
+    kind: randomised-controlled-trial
+    pmid: "40727959"
+    doi: 10.1111/anae.16695
+    authors: "Di Pietro S, Maffeis R, Jannelli E, et al.; RAEM Research Group"
+    title: "Comparing the pericapsular nerve group block and fascia iliaca block for acute pain management in patients with hip fracture: a randomised clinical trial"
+    journal: Anaesthesia
+    year: 2025
+    citation: "2025;80(12):1484-1492"
+    access: abstract
+    excerpt: >-
+      Primary outcome was the percentage of summed pain intensity difference (%SPID) calculated from
+      visual analogue pain scores measured during the first hour post-block. In the PENG group, 24/32
+      patients achieved 50% SPID compared with 7/32 in the FIB group (p < 0.001). There was no
+      significant difference in the rescue opioid dose administered or in the incidence of adverse events.
+
+claims:
+  - id: C1
+    kind: anatomy
+    text: The PENG block's landmarks came from an anatomical study of hip innervation, aimed at the hip articular branches of the femoral nerve and accessory obturator nerve.
+    source: S1
+    quote: "A recent anatomical study on hip innervation led to the identification of relevant landmarks to target the hip articular branches of femoral nerve and accessory obturator nerve."
+  - id: C2
+    kind: mechanism
+    text: The PENG block selectively targets articular branches to the anterior hip capsule with a motor-sparing intent.
+    source: S3
+    quote: "the pericapsular nerve group (PENG) block selectively targets articular branches to the anterior hip capsule with a motor-sparing intent"
+  - id: C3
+    kind: anatomy
+    text: In the cadaveric model the ultrasound transducer was placed transversely, medial and caudal to the anterior superior iliac spine, to identify the AIIS, the IPE and the psoas tendon.
+    source: S2
+    quote: "the ultrasound transducer was placed in a transverse orientation, medial and caudal to the anterior superior iliac spine in order to identify the AIIS, the IPE and the psoas tendon"
+  - id: C4
+    kind: anatomy
+    text: The block needle was advanced in-plane, lateral to medial, until its tip contacted the iliac bone.
+    source: S2
+    quote: "Using an in-plane technique and a lateral-to-medial direction, the block needle was advanced until its tip contacted the iliac bone."
+  - id: C5
+    kind: anatomy
+    text: In the cadaveric model the dye was injected between the periosteum and the psoas tendon.
+    source: S2
+    quote: "The dye (0.1% methylene blue) was injected between the periosteum and psoas tendon."
+  - id: C6
+    kind: number
+    text: In a cadaveric model, the MEV90 of methylene blue required to spare the femoral nerve was 13.2 mL.
+    source: S2
+    quote: "the MEV90 of methylene blue required to spare the femoral nerve in a cadaveric model is 13.2 mL"
+  - id: C6b
+    kind: number
+    text: The cadaveric study estimated the maximum effective volume of dye in 90% of cases (MEV90) that stained the bone between the AIIS and IPE while sparing the femoral nerve.
+    source: S2
+    quote: "the maximum effective volume of dye in 90% of cases (MEV90) required to stain the iliac bone between the anterior inferior iliac spine (AIIS) and the iliopubic eminence (IPE) while sparing the femoral nerve"
+  - id: C7
+    kind: other
+    text: Further studies are needed to correlate the cadaveric finding with local anaesthetic volumes in live subjects.
+    source: S2
+    quote: "Further studies are required to correlate this finding with the MEV90 of local anesthetic in live subjects."
+  - id: C8
+    kind: recommendation
+    text: A 2025 meta-analysis found PENG gives superior immediate analgesia versus suprainguinal fascia iliaca block, but heterogeneity in secondary outcomes means further standardised trials are needed.
+    source: S3
+    quote: "PENG provides superior immediate analgesia for spinal positioning and early perioperative pain control compared with SI-FICB, though heterogeneity in secondary outcomes highlights the need for further standardized RCTs to clarify optimal dosing, timing, and functional endpoints."
+  - id: C9
+    kind: number
+    text: In a 2025 randomised trial, 24/32 patients in the PENG group achieved 50% SPID versus 7/32 with fascia iliaca block.
+    source: S4
+    quote: "In the PENG group, 24/32 patients achieved 50% SPID compared with 7/32 in the FIB group"
+  - id: C9a
+    kind: other
+    text: The trial's primary outcome was the percentage of summed pain intensity difference (%SPID) from visual analogue pain scores measured during the first hour post-block.
+    source: S4
+    quote: "Primary outcome was the percentage of summed pain intensity difference (%SPID) calculated from visual analogue pain scores measured during the first hour post-block."
+  - id: C10
+    kind: other
+    text: There was no significant difference in rescue opioid dose or in adverse events.
+    source: S4
+    quote: "There was no significant difference in the rescue opioid dose administered or in the incidence of adverse events."
+
+beats:
+  - id: hook
+    role: hook
+    voice: "The PENG block targets articular branches of the anterior hip capsule, with a motor-sparing intent."
+    claims: [C2]
+    shot: { type: title-card, title: "PENG BLOCK", subtitle: "Where does the needle go?" }
+    keywords: [PENG, needle]
+  - id: probe
+    role: core
+    voice: "Place the transducer transversely, medial and caudal to the anterior superior iliac spine."
+    claims: [C3]
+    shot: { type: probe-position, heading: "PROBE PLACEMENT", label: "TRANSVERSE · MEDIAL + CAUDAL TO ASIS" }
+    keywords: [transversely, medial, caudal]
+  - id: identify
+    role: core
+    voice: "Identify the AIIS, the iliopubic eminence and the psoas tendon, landmarks drawn from anatomical work on hip innervation."
+    claims: [C1, C3]
+    shot: { type: sono-view, heading: "IDENTIFY THE LANDMARKS", label: "AIIS · IPE · PSOAS TENDON", ember: { anchor: ipe } }
+    keywords: [AIIS, iliopubic, eminence, psoas, tendon]
+  - id: needle
+    role: core
+    voice: "Advance in-plane, lateral to medial, until the tip contacts the iliac bone."
+    claims: [C4]
+    shot: { type: needle-path, heading: "NEEDLE PATH", label: "IN-PLANE · LATERAL TO MEDIAL", ember: { label: "BONE" } }
+    keywords: [in-plane, lateral, medial, bone]
+  - id: spread
+    role: core
+    voice: "In the cadaver study, dye was injected between periosteum and psoas tendon."
+    claims: [C5]
+    shot: { type: spread, heading: "DEPOSIT HERE", label: "BETWEEN PERIOSTEUM + PSOAS TENDON", ember: { label: "TARGET" } }
+    keywords: [injected, periosteum, tendon]
+  - id: volume
+    role: core
+    voice: "In cadavers, 13.2 millilitres spared the femoral nerve in ninety percent of cases."
+    claims: [C6, C6b, C7]
+    shot: { type: stat, value: "13.2 mL", label: "Cadaveric femoral-sparing volume", sublabel: "Not yet confirmed in live patients" }
+    keywords: ["13.2", cadavers, femoral]
+  - id: evidence
+    role: core
+    voice: "In a 2025 trial versus fascia iliaca block, 24 of 32 PENG patients reached 50 percent SPID, versus 7 of 32."
+    claims: [C9, C9a, C10]
+    shot: { type: stat, value: "24/32", label: "PENG patients reaching 50% SPID", sublabel: "vs 7/32 with fascia iliaca block · first-hour pain scores · no significant difference in adverse events" }
+    keywords: ["24", "32", SPID]
+  - id: rule
+    role: takehome
+    voice: "Golden rule: land on bone, deposit between periosteum and tendon. Promising, not settled."
+    claims: [C4, C5, C8]
+    shot: { type: golden-rule, lines: ["Land on bone", "Deposit between periosteum and tendon"] }
+    keywords: [golden, rule, bone, promising]
+  - id: cta
+    role: cta
+    voice: "Follow for regional anaesthesia in 60 seconds."
+    claims: []
+    shot: { type: end-card }
+    keywords: [follow]

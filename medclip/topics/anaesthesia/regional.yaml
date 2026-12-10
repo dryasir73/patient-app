@@ -10,3 +10,15 @@
   suggested_methods: [signal-road, cinematic-atlas]
   last_published: null
   performance: null
+- id: ra-peng-us-needle-path
+  channel: anaesthesia
+  domain: Regional anaesthesia
+  subtopic: PENG block - ultrasound-guided needle path
+  syllabus_refs: [EDRA:Hip-blocks, ESRA-ASRA:Fascial-plane-nomenclature]
+  level: core
+  learning_objective: Describe probe placement, landmarks, in-plane needle path and injection plane of the PENG block.
+  guidance: [ultrasound]         # ultrasound/fluoroscopy => routed to needle-navigator (SPEC 4.1)
+  prerequisites: []
+  suggested_methods: [needle-navigator]
+  last_published: null
+  performance: null

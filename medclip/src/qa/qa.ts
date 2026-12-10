@@ -40,14 +40,19 @@ export function runQa(input: {
 
   const paletteTeal = Object.entries(brand.colors).filter(([, hex]) => isBanned(hexToRgb(hex), brand.bannedHues));
   c.push({ name: 'Palette has no turquoise/teal', pass: paletteTeal.length === 0, detail: paletteTeal.length ? paletteTeal.map(([k]) => k).join(', ') : 'all brand tokens clear' });
-  const frames = sampleFrames(input.video, 1, 108, 192);
+  const [sw, sh] = input.format === 'vertical' ? [108, 192] : [192, 108];
+  const frames = sampleFrames(input.video, 1, sw, sh);
   const worst = frames.reduce((m, f, i) => { const v = bannedFraction(f, brand.bannedHues); return v > m.v ? { v, i } : m; }, { v: 0, i: -1 });
   c.push({ name: 'Rendered frames have no turquoise/teal', pass: worst.v <= MAX_BANNED_FRACTION, detail: `${frames.length} frames sampled; worst ${(worst.v * 100).toFixed(3)}% of pixels${worst.i >= 0 ? ` at ${worst.i}s` : ''}` });
 
   const zone = safeZone(input.format);
   const outside = Object.entries(L.regions).filter(([, b]) => !boxInside(b, zone)).map(([k]) => k);
   c.push({ name: 'Safe zones', pass: outside.length === 0, detail: outside.length ? `outside: ${outside.join(', ')}` : `all text regions inside ${zone.w}×${zone.h} safe area` });
-  c.push({ name: 'Signature block', pass: !!input.profile.signature.name && !!input.profile.signature.subline, detail: `${input.profile.signature.name} / ${input.profile.signature.subline}; logo: ${input.logoUsed ?? 'placeholder'}` });
+  c.push({ name: 'Signature block', pass: !!input.profile.signature.name && !!input.profile.signature.subline, detail: `${input.profile.signature.name} / ${input.profile.signature.subline}; logo: ${input.logoUsed ?? 'none'}` });
+  c.push({
+    name: 'Channel logo', pass: !!input.logoUsed, severity: 'warn',
+    detail: input.logoUsed ? `${input.logoUsed} (used exactly as supplied)` : `no file matches ${input.profile.logo} — add it to assets/brand/; the signature shows the name only`,
+  });
 
   c.push({ name: 'Claim ledger', pass: input.ledger.ok, detail: `${input.ledger.checkedClaims} claims, ${input.ledger.findings.filter((f) => f.level === 'error').length} errors, ${input.ledger.findings.filter((f) => f.level === 'warning').length} warnings` });
 
@@ -75,6 +80,14 @@ export function runQa(input: {
 export function qaMarkdown(clipId: string, q: QaResult, extra: string[] = []): string {
   const rows = q.checks.map((x) => `| ${x.pass ? '✅' : x.severity === 'warn' ? '⚠️' : '❌'} | ${x.name} | ${x.detail.replace(/\|/g, '/')} |`);
   return [`# QA report — ${clipId}`, '', `**Result: ${q.pass ? 'PASS' : 'FAIL'}** (⚠️ = warning, does not block)`, '', '| | Check | Detail |', '|---|---|---|', ...rows, '', ...extra].join('\n') + '\n';
+}
+
+/** One report for a clip rendered in several formats: overall result, then one table per format. */
+export function qaMarkdownMulti(clipId: string, results: Array<{ format: string; qa: QaResult }>, extra: string[] = []): string {
+  const rows = (q: QaResult) => q.checks.map((x) => `| ${x.pass ? '✅' : x.severity === 'warn' ? '⚠️' : '❌'} | ${x.name} | ${x.detail.replace(/\|/g, '/')} |`);
+  const overall = results.every((x) => x.qa.pass);
+  const sections = results.flatMap((x) => [`## ${x.format} — ${x.qa.pass ? 'PASS' : 'FAIL'}`, '', '| | Check | Detail |', '|---|---|---|', ...rows(x.qa), '']);
+  return [`# QA report — ${clipId}`, '', `**Result: ${overall ? 'PASS' : 'FAIL'}** across ${results.map((x) => x.format).join(' + ')} (⚠️ = warning, does not block)`, '', ...sections, ...extra].join('\n') + '\n';
 }
 
 export const writeText = (dir: string, name: string, text: string) => fs.writeFileSync(path.join(dir, name), text, 'utf8');

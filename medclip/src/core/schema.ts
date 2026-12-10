@@ -33,7 +33,8 @@ export const ProfileSchema = z.object({
   audience: z.string(),
   language: z.string(),
   signature: z.object({ name: z.string().min(1), subline: z.string().min(1) }),
-  logo: z.string(),
+  logo: z.string(),                    // exact path or `*` pattern; widest matching PNG is used
+  logo_mark: z.string().optional(),    // small-size / watermark mark; same resolution rules
   topic_bank: z.string(),
   methods_enabled: z.array(z.string()),
   voice: z.object({ mode: z.enum(['own', 'cloned', 'ai_male', 'ai_female']) }),
@@ -108,7 +109,11 @@ export const ClipSchema = z.object({
     syllabus_refs: z.array(z.string()),
     series: z.string().optional(),
     level: z.enum(['core', 'advanced']),
+    /** How the procedure is guided; ultrasound/fluoroscopy triggers the Needle Navigator routing rule. */
+    guidance: z.array(z.enum(['ultrasound', 'fluoroscopy', 'landmark', 'none'])).default([]),
   }),
+  /** Reason for deliberately not using the method the routing rule requires. */
+  routing_override: z.string().min(10).optional(),
   title: z.string().max(100),
   end_card_refs: z.string(),
   evidence_snapshot_date: z.string(),

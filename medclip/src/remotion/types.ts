@@ -16,7 +16,7 @@ export interface ClipRenderProps {
   durationInFrames: number;
   audio: string | null;          // file name inside the bundle's public dir
   channel: string;
-  signature: { name: string; subline: string; logo: string | null };
+  signature: { name: string; subline: string; logo: string | null; mark: string | null };
   title: string;
   beats: RenderBeat[];
   captions: { enabled: boolean; rtl: boolean; cues: RenderCue[] };

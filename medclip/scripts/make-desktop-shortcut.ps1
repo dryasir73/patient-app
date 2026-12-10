@@ -10,5 +10,7 @@ $s.TargetPath = 'powershell.exe'
 $s.Arguments = "-NoExit -Command ""Set-Location '$medclip'; Write-Host 'MedClip Studio: npx medclip methods | check <clip> | build <clip>'"""
 $s.WorkingDirectory = $medclip
 $s.Description = 'Open a terminal in the MedClip Studio folder'
+$ico = Join-Path $medclip 'assets\brand\MedClip-Studio.ico'
+if (Test-Path $ico) { $s.IconLocation = $ico }
 $s.Save()
 Write-Host "Created: $lnk"

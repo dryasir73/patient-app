@@ -16,7 +16,7 @@ captions:
   burn_in: true
   sidecar: [srt, vtt]
   max_words_per_line: 5
-methods_enabled: [cinematic-atlas]
+methods_enabled: [cinematic-atlas, needle-navigator]
 clip:
   max_seconds: 75
   min_seconds: 30

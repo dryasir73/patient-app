@@ -17,3 +17,13 @@ Dated log of choices that affect cost, accuracy, platform rules or architecture.
 11. **Teal ban is checked twice:** on the brand tokens and on rendered frames (1 frame/s, hue 160–195°, S ≥ 0.35, V ≥ 0.25; fail above 0.2 % of pixels).
 12. **Remotion licence:** free for individuals and companies of up to 3 people. If MedClip is ever run by a larger organisation, a Remotion company licence is needed. **Ask before that changes.**
 13. **Fonts** are OFL-1.1 from the google/fonts repository, bundled in `assets/brand/fonts` with their licence files.
+
+## 2026-12-10 — Needle Navigator and logos
+
+14. **Method 8 was built from Dr Yasir's brief, not from the updated spec file** (the file and the logo images were not available on disk at the time). The §4.2 beat sheet in `SPEC.md` is therefore a draft to reconcile with his final text.
+15. **Routing is enforced in code, not just described.** `topic.guidance: [ultrasound|fluoroscopy]` forces `needle-navigator`; a clip can only opt out with a written `routing_override`, which appears in `qa_report.md`.
+16. **Logos are never altered.** Profiles reference `assets/brand/logo_<channel>_*.png` by pattern; the widest PNG is copied byte-for-byte into the render. No mask, ring, tint or redraw. `logo_mark_*` is used only below 64 px. No placeholder is drawn: a missing logo is a QA warning and the slot is omitted.
+17. **The sono-anatomy is a schematic drawn in code**, labelled "SCHEMATIC · NOT TO SCALE", never a real scan, and limited to structures named in the clip's cited claims (e.g. no femoral artery until a source names it). Dr Yasir must review each new drawing.
+18. **The first PENG clip relies on abstracts**, and its technique steps come from a *cadaveric* study; the clip says so on screen and in the voice. Clinical results come from a 2025 RCT and a 2025 meta-analysis.
+19. **Several formats per build:** one voice/caption pass and one Remotion bundle are shared; each format is rendered, encoded and QA'd separately (`vertical.mp4`, `horizontal.mp4`, one combined `qa_report.md`).
+

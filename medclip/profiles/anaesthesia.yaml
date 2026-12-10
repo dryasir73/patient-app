@@ -5,9 +5,10 @@ language: en
 signature:
   name: Dr Yasir Alkhazraji
   subline: Anesthetist – Iraq / Baghdad
-logo: assets/brand/logo.svg
+logo: assets/brand/logo_ra_*.png     # "Regional Anesthesia" logo; widest match, exactly as supplied
+logo_mark: assets/brand/logo_mark_*.png  # small sizes / watermark only
 topic_bank: topics/anaesthesia
-methods_enabled: [cinematic-atlas]
+methods_enabled: [cinematic-atlas, needle-navigator]
 voice: { mode: ai_male }
 hashtags: ["#Anaesthesia", "#RegionalAnaesthesia", "#MedEd", "#FOAMed", "#EDRA"]
 cta: Follow for regional anaesthesia in 60 seconds.

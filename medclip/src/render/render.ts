@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { bundle } from '@remotion/bundler';
-import { renderMedia, selectComposition } from '@remotion/renderer';
+import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
 import { run } from '../core/exec.js';
 import { r } from '../core/paths.js';
 import type { Config } from '../core/schema.js';
@@ -9,15 +9,33 @@ import type { ClipRenderProps } from '../remotion/types.js';
 import brand from '../../assets/brand/brand.json' with { type: 'json' };
 
 /** Stage the bundle's public dir: brand fonts, narration audio and (if present) the logo. */
-export function stagePublicDir(workDir: string, audioFile: string | null, logoPath: string | null): { dir: string; audio: string | null; logo: string | null } {
+export function stagePublicDir(workDir: string, audioFile: string | null, logoPath: string | null, markPath: string | null = null): { dir: string; audio: string | null; logo: string | null; mark: string | null } {
   const dir = path.join(workDir, 'public');
   fs.mkdirSync(path.join(dir, 'fonts'), { recursive: true });
   for (const f of Object.values(brand.fonts)) fs.copyFileSync(r('assets', 'brand', 'fonts', f.file), path.join(dir, 'fonts', f.file));
   let audio: string | null = null;
   if (audioFile) { audio = 'narration.wav'; fs.copyFileSync(audioFile, path.join(dir, audio)); }
-  let logo: string | null = null;
-  if (logoPath && fs.existsSync(logoPath)) { logo = `logo${path.extname(logoPath)}`; fs.copyFileSync(logoPath, path.join(dir, logo)); }
-  return { dir, audio, logo };
+  // Logos are copied byte-for-byte (never recoloured or re-encoded).
+  const stage = (src: string | null, name: string) => {
+    if (!src || !fs.existsSync(src)) return null;
+    const file = `${name}${path.extname(src)}`;
+    fs.copyFileSync(src, path.join(dir, file));
+    return file;
+  };
+  return { dir, audio, logo: stage(logoPath, 'logo'), mark: stage(markPath, 'logo_mark') };
+}
+
+/** Bundle the Remotion project once; reuse the result for every format of a clip. */
+export async function bundleProject(publicDir: string, log: (m: string) => void = () => {}): Promise<string> {
+  log('bundling Remotion project…');
+  return bundle({ entryPoint: r('src', 'remotion', 'index.ts'), publicDir });
+}
+
+/** Render one still frame (PNG) of a composition, for quick visual review. */
+export async function renderFrame(opts: { config: Config; methodId: string; props: ClipRenderProps; serveUrl: string; frame: number; outFile: string }): Promise<void> {
+  const browserExecutable = opts.config.render.browser_executable || process.env.MEDCLIP_BROWSER || null;
+  const composition = await selectComposition({ serveUrl: opts.serveUrl, id: `${opts.methodId}-${opts.props.format}`, inputProps: opts.props, browserExecutable });
+  await renderStill({ composition, serveUrl: opts.serveUrl, output: opts.outFile, inputProps: opts.props, frame: opts.frame, browserExecutable, chromiumOptions: { gl: 'swangle' } });
 }
 
 /**
@@ -25,12 +43,11 @@ export function stagePublicDir(workDir: string, audioFile: string | null, logoPa
  * ffmpeg so the audio is exactly AAC 48 kHz and the video stays H.264 High / yuv420p.
  */
 export async function renderClip(opts: {
-  config: Config; methodId: string; props: ClipRenderProps; publicDir: string; audioFile: string | null; outFile: string; log?: (m: string) => void;
+  config: Config; methodId: string; props: ClipRenderProps; publicDir: string; serveUrl?: string; audioFile: string | null; outFile: string; log?: (m: string) => void;
 }): Promise<void> {
   const log = opts.log ?? (() => {});
   const compId = `${opts.methodId}-${opts.props.format}`;
-  log('bundling Remotion project…');
-  const serveUrl = await bundle({ entryPoint: r('src', 'remotion', 'index.ts'), publicDir: opts.publicDir });
+  const serveUrl = opts.serveUrl ?? await bundleProject(opts.publicDir, log);
   const browserExecutable = opts.config.render.browser_executable || process.env.MEDCLIP_BROWSER || null;
   const composition = await selectComposition({ serveUrl, id: compId, inputProps: opts.props, browserExecutable });
   const silent = opts.outFile.replace(/\.mp4$/, '.video.mp4');

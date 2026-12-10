@@ -20,7 +20,7 @@ Gradients: night→royal→deepViolet backgrounds; electric→violet lines; embe
 ### 3.2 Typography
 Anton (headlines), Poppins Medium/Bold (UI, captions), Lora Italic (subtitles/quotes), Tajawal ExtraBold (Arabic, RTL). OFL, bundled locally.
 ### 3.3 Signature block (every clip, every format)
-Pain: `Dr Yasir Alkhazraji` / `Pain Clinic – Iraq / Baghdad`. Anaesthesia: `Dr Yasir Alkhazraji` / `Anesthetist – Iraq / Baghdad`. Name Poppins Bold, sub-line tracked in ember. Round logo slot left (dashed placeholder until `assets/brand/logo.svg` exists). Inside every platform safe zone.
+Pain: `Dr Yasir Alkhazraji` / `Pain Clinic – Iraq / Baghdad`. Anaesthesia: `Dr Yasir Alkhazraji` / `Anesthetist – Iraq / Baghdad`. Name Poppins Bold, sub-line tracked in ember. Channel logo left, drawn exactly as supplied (never recoloured, redrawn, masked or tinted; aspect ratio kept). Logo files live in `assets/brand/`: `logo_pain_*.png` (pain clips), `logo_ra_*.png` (anaesthesia clips, "Regional Anesthesia"), `logo_mark_*.png` (small sizes below 64 px and watermark only), `MedClip-Studio.ico` (desktop shortcut icon). Profiles point at them with a `*` pattern; the widest matching PNG is used. There is no dashed placeholder: if no logo file matches, the slot is omitted and QA shows a ⚠️ warning. Inside every platform safe zone.
 ### 3.4 Motion
 Disney's 12 principles; no robotic linear motion. Hard cuts with a 4-frame ember flash. Low-opacity paper grain and vignette.
 
@@ -33,8 +33,24 @@ Each in `methods/<id>/` with `method.yaml` (name, best_for, required inputs, dur
 5. `live-still` (اللقطة الحيّة): one owned image + numbered arrows + building step list — needs his photo/scan.
 6. `living-anatomy` (التشريح الحيّ): recurring skeleton character (navy cap, ember brim), glowing load points, split panels — everyday load, referred pain.
 7. `signal-road` (طريق الإشارات): top-down road; checkpoints; red STOP / amber CAUTION / green GO — algorithms, triage, guidelines.
+8. `needle-navigator` (ملاح الإبرة): schematic probe placement, labelled sono-anatomy screen, in-plane needle path to its endpoint, injectate spread with the structure to spare outlined, ember on the key point, golden-rule ending; vertical + horizontal — every ultrasound- or fluoroscopy-guided procedure (blocks, interventional pain).
 ### 4.1 Router
 Score each method 0–10 per topic on content fit, available assets (skip 4/5 without footage or queue a film request), novelty (max twice in a row per channel), recent performance. Log scores and reason.
+**Hard routing rule (overrides scoring):** a topic whose `guidance` includes `ultrasound` or `fluoroscopy` is routed to `needle-navigator`. `medclip check`/`build` refuse any other method for such a topic unless the clip carries `routing_override: "<reason>"`, which is recorded in `qa_report.md`. Implemented in `src/methods/router.ts`.
+### 4.2 Needle Navigator beat sheet (method 8)
+*Drafted from Dr Yasir's brief; reconcile with the final spec text when supplied.* 30–75 s, vertical 1080×1920 and horizontal 1920×1080. The core frame still adds background, signature, captions, ember-flash cuts and audio.
+| # | Role | Shot | Shows | Evidence rule |
+|---|---|---|---|---|
+| 1 | hook | `title-card` | procedure name slams in ≤ 2 s; subtitle "Where does the needle go?" | cites a claim for the block's target/intent |
+| 2 | core | `probe-position` | schematic anatomy, transducer slides in, beam fan, orientation chip (e.g. transverse, medial + caudal to a bony landmark) | probe position traced to a claim |
+| 3 | core | `sono-view` | schematic sono-anatomy: bone surface draws, landmarks appear one by one with labels, ember on the key landmark | every label is a landmark named in a cited claim |
+| 4 | core | `needle-path` | needle enters in-plane from the lateral edge to its endpoint (bone contact / target); ember ring + endpoint label | approach and endpoint traced to a claim |
+| 5 | core | `spread` | injectate blooms in the target plane; structure to spare outlined (dashed violet); ember "TARGET" | plane and sparing traced to a claim; say if cadaver, not live |
+| 6 | core (optional) | `stat` | one number: volume, or trial result vs comparator | every number in a linked claim; model (cadaver / RCT) stated |
+| 7 | take-home | `golden-rule` | two-line rule, looping glow | claims for both lines, including any limitation |
+| 8 | cta | `end-card` | CTA, short references | exempt |
+
+Always on screen with a sono view: "SCHEMATIC · NOT TO SCALE" and LATERAL / MEDIAL orientation. Drawings are teaching diagrams in code, never presented as real scans; Dr Yasir reviews each new drawing before publication. Only blue, violet, orange and ivory are used.
 
 ## 5. Topic engine
 Versioned YAML bank in `topics/`, mapped (not copied) to: Pain — IASP curriculum, FPM ANZCA, FFPMRCA, EDPM, ABA Pain outline. Anaesthesia/regional — EDRA, ASRA/ESRA guidelines and Plan A blocks, FRCA/ABA/EDAIC, ESRA–ASRA fascial plane nomenclature.

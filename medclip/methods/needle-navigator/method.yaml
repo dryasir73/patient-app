@@ -1,0 +1,13 @@
+id: needle-navigator
+name: { en: Needle Navigator, ar: ملاح الإبرة }
+description: >-
+  Image-guided needle procedures. A schematic probe-placement view, a labelled sono-anatomy screen,
+  the in-plane needle path to its endpoint, the spread of injectate, and a looping golden rule.
+  Hard-routed: every ultrasound- or fluoroscopy-guided procedure uses this method by default.
+best_for: [ultrasound-guided block, fluoroscopy-guided injection, needle trajectory, regional anaesthesia, interventional pain]
+content_types: { procedure: 10, anatomy: 7, test: 3, mechanism: 2, physiology: 1, pharmacology: 2, algorithm: 2, vignette: 1 }
+required_inputs: []
+duration_s: { min: 30, max: 75 }
+voice_style: calm procedural coach, one action per sentence, measured pace
+formats: [vertical, horizontal]
+shots: [title-card, probe-position, sono-view, needle-path, spread, stat, golden-rule]

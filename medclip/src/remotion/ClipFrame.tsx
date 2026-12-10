@@ -29,7 +29,7 @@ export const makeClipComponent = (method: MethodModule): React.FC<ClipRenderProp
       {shotProps && (beat.shot.type === 'end-card' && !Shot
         ? <EndCard {...shotProps} refs={props.endCard.refs} cta={props.endCard.cta} />
         : Shot ? <Shot {...shotProps} /> : <MissingShot type={beat.shot.type} />)}
-      <SignatureBlock box={layout.regions.signature} name={props.signature.name} subline={props.signature.subline} logo={props.signature.logo} />
+      <SignatureBlock box={layout.regions.signature} name={props.signature.name} subline={props.signature.subline} logo={props.signature.logo} mark={props.signature.mark} />
       {props.captions.enabled && <Captions box={layout.regions.captions} cues={props.captions.cues} rtl={props.captions.rtl} />}
       <EmberFlash cuts={props.beats.slice(1).map((b) => b.from)} />
       {props.audio && <Audio src={staticFile(props.audio)} />}

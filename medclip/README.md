@@ -4,7 +4,7 @@ Local-first pipeline that turns a reviewed, evidence-checked script into short e
 clips for **Dr Yasir Alkhazraji** (Pain Medicine and Anaesthesia channels). The full spec is in
 [`SPEC.md`](SPEC.md); choices and trade-offs are in [`DECISIONS.md`](DECISIONS.md).
 
-**Status: Milestone 1** — one method (`cinematic-atlas`), AI voice, English captions, vertical render,
+**Status: Milestone 1** — two methods (`cinematic-atlas`, `needle-navigator`), AI voice, English captions, vertical render,
 automated QA, review package. Nothing is ever published automatically.
 
 ## Setup (Dr Yasir's GPU computer)
@@ -28,6 +28,8 @@ If Remotion cannot download its own headless Chrome, point it at one:
 npx medclip methods                              # list presentation methods
 npx medclip check pain-0001-gabapentinoids       # validate the clip + claim-ledger check
 npx medclip build pain-0001-gabapentinoids       # voice → captions → render → QA → package
+npx medclip build ra-0001-peng-block --formats vertical,horizontal   # needle-navigator, both formats
+npx medclip still ra-0001-peng-block --format horizontal --at 20     # one PNG frame of a built clip (minutes, not an hour)
 npm test                                         # unit tests (vitest)
 python3 -m unittest discover -s py/tests         # Python tests
 npm run studio                                   # Remotion Studio for visual work
@@ -64,7 +66,10 @@ Create `methods/<id>/method.yaml` and `methods/<id>/index.tsx` (default export: 
 with its shots). It is discovered automatically. The core frame adds background, signature block,
 captions, transitions and audio, so a method cannot drop the signature.
 
-## Logo
+## Logos
 
-Put your logo at `assets/brand/logo.svg` (and a one-line `assets/brand/logo.licence.txt`
-saying it is yours). It replaces the dashed placeholder automatically.
+Put the logo files in `assets/brand/`: `logo_pain_*.png` (pain clips), `logo_ra_*.png` (anaesthesia clips),
+`logo_mark_*.png` (small sizes / watermark only) and `MedClip-Studio.ico` (desktop shortcut icon; re-run
+`scripts/make-desktop-shortcut.ps1` to apply it). They are used exactly as supplied, never recoloured or
+redrawn. When several sizes match, the widest PNG is used. Add a one-line `assets/brand/logo.licence.txt`
+saying the logos are yours (QA requires it once a logo is used). With no matching file the slot is omitted.

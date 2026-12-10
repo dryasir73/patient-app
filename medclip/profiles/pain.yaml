@@ -5,9 +5,10 @@ language: en
 signature:
   name: Dr Yasir Alkhazraji
   subline: Pain Clinic – Iraq / Baghdad
-logo: assets/brand/logo.svg          # dashed placeholder until this file exists
+logo: assets/brand/logo_pain_*.png   # widest match is used, exactly as supplied (never recoloured)
+logo_mark: assets/brand/logo_mark_*.png  # small sizes / watermark only
 topic_bank: topics/pain
-methods_enabled: [cinematic-atlas]
+methods_enabled: [cinematic-atlas, needle-navigator]
 voice: { mode: ai_male }
 hashtags: ["#PainMedicine", "#MedEd", "#FOAMed", "#ChronicPain", "#Anaesthesia"]
 cta: Follow for pain medicine in 60 seconds.
