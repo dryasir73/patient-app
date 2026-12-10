@@ -1,0 +1,34 @@
+{
+  "name": "medclip-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MedClip Studio - local-first evidence-based medical education clip pipeline",
+  "bin": {
+    "medclip": "./bin/medclip.mjs"
+  },
+  "scripts": {
+    "medclip": "tsx src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "studio": "remotion studio src/remotion/index.ts"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.549",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/renderer": "^4.0.549",
+    "commander": "^15.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.549",
+    "yaml": "^2.9.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

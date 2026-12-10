@@ -1,0 +1,12 @@
+{
+  "_note": "Every asset used in a clip must be listed here with its licence. QA fails on any unlisted asset.",
+  "assets": [
+    { "path": "brand/fonts/Anton-Regular.ttf", "type": "font", "licence": "OFL-1.1", "source": "https://github.com/google/fonts/tree/main/ofl/anton", "attribution": "Anton by Vernon Adams", "licence_file": "brand/fonts/Anton-OFL.txt" },
+    { "path": "brand/fonts/Poppins-Medium.ttf", "type": "font", "licence": "OFL-1.1", "source": "https://github.com/google/fonts/tree/main/ofl/poppins", "attribution": "Poppins by Indian Type Foundry", "licence_file": "brand/fonts/Poppins-OFL.txt" },
+    { "path": "brand/fonts/Poppins-Bold.ttf", "type": "font", "licence": "OFL-1.1", "source": "https://github.com/google/fonts/tree/main/ofl/poppins", "attribution": "Poppins by Indian Type Foundry", "licence_file": "brand/fonts/Poppins-OFL.txt" },
+    { "path": "brand/fonts/Lora-Italic.ttf", "type": "font", "licence": "OFL-1.1", "source": "https://github.com/google/fonts/tree/main/ofl/lora", "attribution": "Lora by Cyreal", "licence_file": "brand/fonts/Lora-OFL.txt" },
+    { "path": "brand/fonts/Tajawal-ExtraBold.ttf", "type": "font", "licence": "OFL-1.1", "source": "https://github.com/google/fonts/tree/main/ofl/tajawal", "attribution": "Tajawal by Boutros Fonts", "licence_file": "brand/fonts/Tajawal-OFL.txt" },
+    { "path": "methods/cinematic-atlas/drawings", "type": "illustration", "licence": "own", "source": "Drawn in code for MedClip Studio", "attribution": "MedClip Studio" },
+    { "path": "methods/needle-navigator/drawings", "type": "illustration", "licence": "own", "source": "Drawn in code for MedClip Studio (schematic sono-anatomy; not a real scan)", "attribution": "MedClip Studio" }
+  ]
+}

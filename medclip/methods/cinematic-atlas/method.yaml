@@ -1,0 +1,12 @@
+id: cinematic-atlas
+name: { en: Cinematic Atlas, ar: الأطلس السينمائي }
+description: >-
+  Narrated documentary. Self-drawing ivory illustrations, an ember point marking the key
+  structure, a title card, a metaphor shot, and a looping golden-rule ending.
+best_for: [mechanism, physiology, pharmacology]
+content_types: { mechanism: 10, physiology: 9, pharmacology: 9, anatomy: 6, algorithm: 3, test: 2, procedure: 2, vignette: 4 }
+required_inputs: []
+duration_s: { min: 30, max: 75 }
+voice_style: calm documentary narrator, measured pace
+formats: [vertical]
+shots: [title-card, draw, ember-point, metaphor, stat, golden-rule]

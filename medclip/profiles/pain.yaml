@@ -1,0 +1,18 @@
+id: pain
+display_name: Pain Medicine
+audience: Postgraduate trainees, residents, nurses, physiotherapists and students worldwide
+language: en
+signature:
+  name: Dr Yasir Alkhazraji
+  subline: Pain Clinic – Iraq / Baghdad
+logo: assets/brand/logo_pain_*.png   # widest match is used, exactly as supplied (never recoloured)
+logo_mark: assets/brand/logo_mark_*.png  # small sizes / watermark only
+topic_bank: topics/pain
+methods_enabled: [cinematic-atlas, needle-navigator]
+voice: { mode: ai_male }
+hashtags: ["#PainMedicine", "#MedEd", "#FOAMed", "#ChronicPain", "#Anaesthesia"]
+cta: Follow for pain medicine in 60 seconds.
+safety_pack: medical-professional
+disclaimer: >-
+  Educational content for healthcare professionals; not individual medical advice.
+  Drug information is shown with its source and context and is not a prescription.
